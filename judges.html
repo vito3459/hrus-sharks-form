@@ -265,14 +265,14 @@ const IMOUT = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAAB7CAYAAAAfQ+7
 const LOGO = document.querySelector("header.brand img").src;
 
 const DIMS = [
-  ["diagnosis","אבחנה",15,"Kirkpatrick NWKM · Brinkerhoff"],
-  ["impact","שרשרת אימפקט",15,"Kirkpatrick NWKM · Impact Model"],
-  ["learning","למידה אמיתית",15,"Kirkpatrick L2 · POV 2"],
-  ["success","חוויית הצלחה",10,"Kirkpatrick L2 · POV 1"],
+  ["diagnosis","אבחנה",10,"Kirkpatrick NWKM · Brinkerhoff"],
+  ["impact","שרשרת אימפקט",8,"Kirkpatrick NWKM · Impact Model"],
+  ["learning","למידה אמיתית",18,"Kirkpatrick L2 · POV 2"],
+  ["success","חוויית הצלחה",18,"Kirkpatrick L2 · POV 1"],
   ["drivers","דרייברים והעברה לשטח",15,"Kirkpatrick Drivers · 40/20/40"],
-  ["measure","מדידה מעבר להשלמה",15,"Kirkpatrick L3/L4 · Phillips · POV 3"],
-  ["roi","ערך עסקי / ROI",5,"Kirkpatrick ROE · Phillips"],
-  ["feasible","ישימות במגבלות",10,"מגבלות הבריף"]
+  ["measure","מדידה מעבר להשלמה",22,"Kirkpatrick L3/L4 · Phillips · POV 3"],
+  ["roi","ערך עסקי / ROI",4,"Kirkpatrick ROE · Phillips"],
+  ["feasible","ישימות במגבלות",5,"מגבלות הבריף"]
 ];
 const DIMNAME = Object.fromEntries(DIMS.map(d => [d[0], d[1]]));
 const TIERS = [[30,"🧊 לא פוצח"],[50,"🔨 סדק ראשון"],[70,"⛏️ בדרך לפיצוח"],[84,"🔓 פוצח"],[100,"🦈 פיצוח כרישי"]];
@@ -568,7 +568,7 @@ function report(d){
     arr(r.boost).length ? [h("h3",null,"⬆️ מה היה מקפיץ"), h("table", null, h("thead",null,h("tr",null,h("th",null,"שינוי"),h("th",null,"הממד שעולה"),h("th",null,"תוספת משוערת"))),
       h("tbody", null, arr(r.boost).map(b => h("tr", null, h("td",null,b?.change || ""), h("td",null,DIMNAME[b?.dim] || b?.dim || ""), h("td",null, b?.gain != null ? "+" + Number(b.gain) + "%" : "")))))] : null,
     h("h3", null, "הנחות המחוון"),
-    h("p", {class: "calc"}, "מחוון גרסה 1: המשקולות, הספים והמיפוי לאחוזים הם הצעה ראשונית שמחכה לכיול של השופטים. אין 100% כי גם תוכנית מושלמת על הנייר לא מבטיחה הצלחה בשטח (15/70/15). מה שלא נאמר בפיץ' מקבל ציון נמוך ומנוסח כשאלה.")
+    h("p", {class: "calc"}, "מחוון גרסה 2: המשקולות, הספים והמיפוי לאחוזים כוילו לפי השופטים (POV 1–3 ו-L3/L4 במשקל גבוה). אין 100% כי גם תוכנית מושלמת על הנייר לא מבטיחה הצלחה בשטח (15/70/15). מה שלא נאמר בפיץ' מקבל ציון נמוך ומנוסח כשאלה.")
   );
 }
 
@@ -643,7 +643,7 @@ async function load(){
   try {
     const j = await fetch(ENDPOINT + "?k=" + encodeURIComponent(KEY) + "&t=" + Date.now()).then(r => r.json());
     if (!j.ok) { $("panel").replaceChildren(h("div",{class:"empty"},"הקישור ללוח הכרישים לא תקין. בקשו את הקישור המלא מדרור.")); return; }
-    subs = j.subs.map(d => ({...d, result: povify(d.result)}));
+    subs = j.subs.map(d => { const r = povify(d.result); return (d.status === "done" && r) ? {...d, result: r, ...score(r)} : {...d, result: r}; });
     renderTiles(); renderTabs(); renderPanel();
   } catch (e) {
     $("foot").textContent = "לא הצלחתי לטעון את ההגשות. מנסה שוב…";
