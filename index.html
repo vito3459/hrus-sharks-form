@@ -237,7 +237,7 @@ footer a{color:var(--muted)}
   <footer><span id="foot"></span></footer>
 </div>
 <script>
-const ENDPOINT = "__ENDPOINT__";
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwA_H90UXYxwyzRYMBDSO9oIm_0Rnh7I0aYu-TNcH3MPCJ4big62JCo22FbopNvUpcw/exec";
 const $ = id => document.getElementById(id);
 function show(view){ for (const v of ["vForm","vWork","vDone"]) $(v).hidden = v !== view; }
 $("sol").addEventListener("input", () => { $("cnt").textContent = $("sol").value.length; });
