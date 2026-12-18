@@ -539,8 +539,8 @@ function report(d){
   });
   const gates = arr(r.gates).filter(g => g && g.reason);
   return h("article", {class: "doc"},
-    h("h2", null, `דוח כרישים: ${d.group}, בריף ${d.brief}`),
-    h("div", {class: "note"}, `${BRIEFS[d.brief] || ""} · נשפט ${when(d.scoredAt)}`),
+    h("h2", null, `לוח הכרישים - ${d.group}`),
+    h("div", {class: "note"}, `בריף ${d.brief}: ${BRIEFS[d.brief] || ""} · נשפט ${when(d.scoredAt)}`),
     h("h3", null, "תקציר מנהלים"),
     h("div", {class: "exec"},
       h("div", {class: "pbox", style: `background:${blue ? "#0B2A4A" : "#7A0C1C"}`}, h("div",{class:"big"}, d.pct + "%"), h("div",null,d.tier)),
@@ -579,7 +579,7 @@ function onePager(d){
   const ti = tierIdx(d.pct);
   return h("div", {class: "op" + (d.pct >= 80 ? "" : " red"), dir: "rtl"},
     h("div", {class: "hd"},
-      h("div", null, h("h1", null, "פסק דין הכרישים"), h("div", {class: "sub"}, `${d.group} · בריף ${d.brief}: ${BRIEFS[d.brief] || ""}`)),
+      h("div", null, h("h1", null, `לוח הכרישים - ${d.group}`), h("div", {class: "sub"}, `בריף ${d.brief}: ${BRIEFS[d.brief] || ""}`)),
       h("div", {class: "lg"}, h("img", {src: LOGO, alt: "Customer Education Sharks"}))),
     h("div", {class: "body"},
       h("div", {class: "row1"},
