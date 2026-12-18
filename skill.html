@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סקיל הכרישים: נתחו כל תכנית</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#F4F8FC;color:#0B2A4A;font-family:Heebo,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+header{background:#0B2A4A;color:#fff;border-radius:16px;padding:22px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{margin:0;font-size:30px;font-weight:900;line-height:1.15}
+header p{margin:4px 0 0;color:#E6EEF7}
+.logo{background:#fff;border-radius:10px;width:150px;height:74px;display:flex;align-items:center;justify-content:center;gap:6px;direction:ltr;flex:none}
+.logo svg{width:48px;height:42px}
+.logo b{display:block;font-size:9px;font-weight:900;color:#0B2A4A;line-height:1.1}
+.logo span{display:block;font-size:20px;font-weight:900;color:#4A84BC;line-height:1}
+.card{background:#fff;border:1px solid #DCE6F0;border-radius:16px;padding:18px 20px;margin-top:16px}
+h2{margin:0 0 8px;font-size:21px;font-weight:900}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+a.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 20px;background:#0B2A4A;color:#fff}
+a.btn.sec{background:#fff;color:#0B2A4A;border:2px solid #0B2A4A}
+a.btn:focus-visible{outline:3px solid #2F6BA8;outline-offset:2px}
+ol,ul{margin:6px 0;padding-inline-start:22px}
+li{margin-bottom:6px}
+code{background:#EAF2FB;border-radius:6px;padding:1px 6px;direction:ltr;unicode-bidi:isolate}
+.note{font-size:14px;color:#4A6280}
+img.ex{width:100%;max-width:420px;display:block;margin:10px auto 0;border:1px solid #DCE6F0;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>נתחו כל תכנית כמו הכרישים</h1><p>סקיל ל-Claude: רמת פיצוח באחוזים, One pager ודוח מלא</p></div>
+  <div class="logo" aria-label="Customer Education Sharks"><svg viewBox="0 0 52 46" aria-hidden="true"><path d="M8 30 C18 26 24 12 30 2 C31 12 34 22 42 30 Z" fill="#0B2A4A"/><path d="M2 36 q6-5 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#4A84BC" stroke-width="3.5" stroke-linecap="round"/><path d="M2 43 q6-5 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#4A84BC" stroke-width="3.5" stroke-linecap="round"/></svg><div><b>CUSTOMER<br>EDUCATION</b><span>SHARKS</span></div></div>
+</header>
+
+<div class="card">
+  <h2>מה הסקיל עושה</h2>
+  <p>מדביקים תכנית למידה, הטמעה, Enablement או Customer Education, והסקיל שופט אותה כמו במושב: קודם Kirkpatrick, אחר כך Brinkerhoff, Phillips ושלושת ה-POVs, ואז 8 ממדים ו<b>רמת פיצוח</b> באחוזים. מקבלים One pager שאפשר להציג ודוח מלא, עם כפתור לשמירה כ-PDF.</p>
+  <p class="note">הכל רץ בתוך ה-Claude שלכם. בלי חיבורים, בלי API, ושום דבר לא נשלח אלינו.</p>
+  <div class="btns">
+    <a class="btn" href="skill/shark-tank-program-review.zip" download>הורדת הסקיל (ZIP)</a>
+    <a class="btn sec" href="skill/shark-tank-program-review.md" download>גרסת קובץ MD</a>
+    <a class="btn sec" href="skill/example-output.html" target="_blank" rel="noopener">דוגמה לתוצר</a>
+  </div>
+</div>
+
+<div class="card">
+  <h2>אפשרות 1: התקנה כסקיל (מומלץ)</h2>
+  <ol>
+    <li>מורידים את קובץ ה-ZIP. <b>לא פותחים אותו.</b></li>
+    <li>ב-claude.ai: <b>Settings › Capabilities</b>, ומוודאים ש-<b>Code execution and file creation</b> דלוק.</li>
+    <li>עוברים ל-<b>Customize › Skills</b>, לוחצים <b>+</b> ואז <b>Upload a skill</b>, ובוחרים את ה-ZIP. (בממשק החדש: <b>Plugins › Add › Upload plugin</b>.)</li>
+    <li>פותחים שיחה חדשה, מדביקים או מצרפים את התכנית וכותבים: <code>תנתח את התכנית כמו הכרישים</code></li>
+  </ol>
+  <p class="note">עובד בכל התוכניות של Claude, כולל החינמית.</p>
+</div>
+
+<div class="card">
+  <h2>אפשרות 2: בלי התקנה</h2>
+  <ul>
+    <li>מצרפים את קובץ ה-MD לשיחה, מדביקים את התכנית וכותבים: <code>תשתמש בקובץ המצורף ותנתח את התכנית</code></li>
+    <li>או יוצרים Project ב-Claude ומדביקים את תוכן קובץ ה-MD בהוראות שלו (Project instructions).</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>טיפים</h2>
+  <ul>
+    <li>ככל שהתכנית מפורטת יותר (מטרה עסקית, קהל, נתונים, מגבלות, מדדים), הניתוח מדויק יותר.</li>
+    <li>אל תדביקו שמות של אנשים או מידע רגיש.</li>
+    <li>אחרי הניתוח אפשר לבקש: <code>תשפר לי את התכנית ותנתח שוב</code></li>
+  </ul>
+  <img class="ex" src="skill/example-one-pager.png" alt="דוגמה ל-One pager של הכרישים">
+</div>
+</div>
+</body>
+</html>
