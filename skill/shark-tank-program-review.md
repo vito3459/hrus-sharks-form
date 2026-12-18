@@ -93,6 +93,7 @@ description: Shark Tank style review of any learning, training, onboarding, enab
 - `constraint`: מפר מגבלה קשיחה שהוצגה (תקציב, זמן, מדיניות נתונים או AI, כלי שאסור) → **35%**
 - `completion`: מודד הצלחה רק דרך השלמה, שביעות רצון או "שימוש" בלי איכות → **40%**
 - `event`: התכנית כולה אירוע למידה, בלי שום מנגנון אחרי ובלי מעורבות מנהלים → **50%**
+  (תזכורות אוטומטיות לסיים קורס או וובינר שאלות-תשובות **אינם** מנגנון אחרי. מנגנון אחרי הוא משהו שתומך ביישום בעבודה: מנהל, ליווי, מעקב אחרי ביצוע, משוב על עבודה אמיתית.)
 - `quality`: מגביר שימוש בכלי (למשל AI) בלי שום בקרת איכות או אימות → **45%**
 
 ### רמת פיצוח
@@ -140,7 +141,7 @@ description: Shark Tank style review of any learning, training, onboarding, enab
 {
   "program": "שם התכנית (קצר)",
   "org": "ארגון או קהל, קצר, או ריק",
-  "date": "חודש ושנה",
+  "date": "החודש והשנה הנוכחיים, למשל דצמבר 2026",
   "one_liner": "מה התכנית עושה טוב ומה יפיל אותה",
   "stops_at": "L1|L2|L3|L4",
   "kirkpatrick": {
@@ -237,7 +238,7 @@ body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;backgrou
 .op .score .p{font-size:80px;font-weight:900;line-height:1}
 .op .score .t{font-size:20px;font-weight:800}
 .op .score .lab{font-size:13px;color:#F0F4F8}
-.op .score .out{position:absolute;top:-16px;left:-22px}
+.op .score .out{position:absolute;bottom:-16px;left:-30px;font-size:19px}
 .op .tbar{display:flex;gap:3px;margin-top:8px}
 .op .tbar span{flex:1;height:8px;border-radius:3px;background:rgba(255,255,255,.25)}
 .op .tbar span.on{background:#fff}
