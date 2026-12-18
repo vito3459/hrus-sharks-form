@@ -191,6 +191,12 @@ footer a{color:var(--muted)}
 .sc .cols p{margin:0;font-size:15px}
 .sc .lim{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 .sc .lim b{color:var(--blue)}
+.sc .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sc .tg{font:inherit;font-weight:800;font-size:14px;border:2px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:4px 14px;cursor:pointer;min-height:36px}
+.sc .tg:hover{border-color:var(--blue)}
+.sc .tg:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sc.min{padding:12px 18px}
+.sc.min h3{font-size:17px;margin:8px 0 0}
 @media (max-width:620px){ .sc .stats{grid-template-columns:1fr 1fr} .sc .cols{grid-template-columns:1fr} .sc{padding:16px} }
 @media (max-width:860px){ .tiles{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:620px){
@@ -275,15 +281,19 @@ const SCEN = {
        lim:"24 מנהלי פרויקטים משתי יחידות, שעה אחת של למידה לכל משתתף לאורך שבועיים. השתמשו בכלי הקיים ובנתוני תרגול מדומים בלבד, ללא תקציב נוסף." }
 };
 function esc(t){ return t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+let scHidden = false;
 function showScenario(){
   const v = document.querySelector('input[name=brief]:checked')?.value;
   const d = SCEN[v];
   $("scHint").hidden = !!d;
   if (!d) { $("sc").innerHTML = ""; return; }
-  $("sc").innerHTML = `<div class="sc"><span class="tag t${v}">${esc(d.tag)}</span><h3>${esc(d.title)}</h3><p class="lead">${esc(d.lead)}</p>
+  const top = `<div class="top"><span class="tag t${v}">${esc(d.tag)}</span><button type="button" class="tg" id="scTg" aria-expanded="${!scHidden}">${scHidden ? "הצגת התרחיש ▾" : "הסתרת התרחיש ▴"}</button></div>`;
+  if (scHidden) { $("sc").innerHTML = `<div class="sc min">${top}<h3>${esc(d.title)}</h3></div>`; $("scTg").onclick = () => { scHidden = false; showScenario(); $("scTg").focus(); }; return; }
+  $("sc").innerHTML = `<div class="sc">${top}<h3>${esc(d.title)}</h3><p class="lead">${esc(d.lead)}</p>
     <div class="stats">${d.stats.map(([n,l]) => `<div class="st"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
     <div class="cols"><div><h4>מה קורה בשטח?</h4><p>${esc(d.field)}</p></div><div><h4>האתגר שלכם</h4><p>${esc(d.chal)}</p></div></div>
     <p class="lim"><b>מגבלות הפיילוט</b> · ${esc(d.lim)}</p></div>`;
+  $("scTg").onclick = () => { scHidden = true; showScenario(); $("scTg").focus(); };
 }
 document.querySelectorAll('input[name=brief]').forEach(r => r.addEventListener("change", showScenario));
 $("sol").addEventListener("input", () => { $("cnt").textContent = $("sol").value.length; });
