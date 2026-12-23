@@ -119,6 +119,20 @@ footer a{color:var(--muted)}
 .pill{display:inline-block;font-weight:900;border-radius:8px;padding:2px 10px;color:#fff;background:#2F6BA8;min-width:60px;text-align:center}
 .pill.low{background:#B0182B}
 .pill.wait{background:var(--line);color:var(--muted);font-weight:700}
+.btn.sec.del{background:transparent;color:var(--red-acc);box-shadow:inset 0 0 0 2px currentColor}
+.btn.sec.del:hover:not(:disabled){background:var(--red-acc);color:#fff}
+.rank .rowdel{font:inherit;font-size:14px;font-weight:700;color:var(--red-acc);background:none;border:0;border-radius:8px;min-height:40px;padding:4px 10px;cursor:pointer}
+.rank .rowdel:hover{text-decoration:underline}
+.rank .rowdel:focus-visible,dialog.ask .btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+:root[data-theme="dark"] :is(.btn.sec.del:not(:hover),.rowdel,dialog.ask .err){color:#FF8A98}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.btn.sec.del:not(:hover),.rowdel,dialog.ask .err){color:#FF8A98}}
+dialog.ask{width:min(440px,calc(100vw - 32px));border:0;border-radius:18px;padding:24px;background:var(--card);color:var(--ink)}
+dialog.ask::backdrop{background:rgba(7,27,48,.6)}
+dialog.ask h2{margin:0 0 8px;font-size:22px;font-weight:900;overflow-wrap:anywhere}
+dialog.ask p{margin:0 0 16px}
+dialog.ask .err{color:var(--red-acc);font-weight:700}
+dialog.ask .err:empty{display:none}
+dialog.ask .btn.go{background:var(--red)}
 .empty{color:var(--muted);text-align:center;padding:30px}
 .note{color:var(--muted);font-size:14px}
 
@@ -483,10 +497,11 @@ function renderOverview(){
     h("td", {class: "hide-s"}, "בריף " + d.brief),
     h("td", null, h("span", {class: "pill" + pctCls(d)}, pctTxt(d))),
     h("td", {class: "hide-s"}, isDone(d) ? d.tier : ""),
-    h("td", {class: "hide-s"}, when(d.createdAt))
+    h("td", {class: "hide-s"}, when(d.createdAt)),
+    h("td", null, canDelete(d) ? h("button", {class: "rowdel", type: "button", "aria-label": "מחיקת ההגשה של " + (d.group || "ללא שם"), onclick: e => { e.stopPropagation(); askDelete(d); }}, "מחיקה") : null)
   ));
   return [top,
-    h("table", {class: "rank"}, h("thead", null, h("tr", null, h("th",null,"#"), h("th",null,"קבוצה"), h("th",{class:"hide-s"},"בריף"), h("th",null,"רמת פיצוח"), h("th",{class:"hide-s"},"דרגה"), h("th",{class:"hide-s"},"הוגש"))), h("tbody", null, rows)),
+    h("table", {class: "rank"}, h("thead", null, h("tr", null, h("th",null,"#"), h("th",null,"קבוצה"), h("th",{class:"hide-s"},"בריף"), h("th",null,"רמת פיצוח"), h("th",{class:"hide-s"},"דרגה"), h("th",{class:"hide-s"},"הוגש"), h("th",{"aria-label":"מחיקה"}))), h("tbody", null, rows)),
     h("p", {class: "note"}, "לחצו על קבוצה כדי לפתוח את הטאב שלה, עם הדוח המלא וה-One pager.")];
 }
 
@@ -503,7 +518,8 @@ function renderSub(d){
       isDone(d) && mode === "onepager" ? h("button", {class: "btn sec", type: "button", onclick: e => dlPNG(d, e.currentTarget)}, "הורדת PNG") : null,
       isDone(d) && mode === "onepager" ? h("button", {class: "btn sec", type: "button", onclick: e => dlPDF(d, e.currentTarget)}, "הורדת PDF") : null,
       isDone(d) && mode === "report" ? h("button", {class: "btn sec", type: "button", onclick: printReport}, "הורדת PDF") : null,
-      re));
+      re,
+      canDelete(d) ? h("button", {class: "btn sec del", type: "button", onclick: () => askDelete(d)}, "מחיקה") : null));
   if (!isDone(d)) {
     return [top, h("p", {class: "note"}, d.status === "error" ? "השיפוט נכשל. לחצו \"שפטו שוב\"." : "הכרישים עוד קוראים את ההגשה הזו. היא תתעדכן כאן לבד."),
       h("h4", null, "הפיצוח כפי שהוגש"), h("div", {class: "solution"}, d.solution || "")];
@@ -614,6 +630,38 @@ async function rejudge(d){
   finally { busy.delete(d.id); renderPanel(); setTimeout(load, 3000); }
 }
 
+/* Only judged (or failed) submissions can be deleted, never one the sharks are still reading. */
+const canDelete = d => !busy.has(d.id) && (isDone(d) || d.status === "error");
+const deleted = new Set();
+
+function askDelete(d){
+  const err = h("p", {class: "err", role: "alert"});
+  const go = h("button", {class: "btn sec go", type: "button"}, "מחיקה");
+  const no = h("button", {class: "btn sec", type: "button", onclick: () => dlg.close()}, "ביטול");
+  const dlg = h("dialog", {class: "ask", "aria-labelledby": "askT"},
+    h("h2", {id: "askT"}, `למחוק את ההגשה של ${d.group || "ללא שם"}?`),
+    h("p", null, `בריף ${d.brief}${isDone(d) ? ` · ${d.pct}%` : ""}. ההגשה והציון יירדו מהלוח אצל כל השופטים.`),
+    err, h("div", {class: "acts"}, go, no));
+  go.addEventListener("click", async () => {
+    go.disabled = true; go.textContent = "מוחקים…"; err.textContent = "";
+    try {
+      const j = await fetch(ENDPOINT + "?k=" + encodeURIComponent(KEY) + "&action=delete&row=" + d.row + "&at=" + d.createdAt).then(r => r.json());
+      if (j.deleted !== true) throw new Error(j.error || "not deleted");
+      deleted.add(d.id);
+      subs = subs.filter(x => x.id !== d.id);
+      dlg.close();
+      renderTiles(); renderTabs(); renderPanel();
+    } catch (e) {
+      err.textContent = "המחיקה לא הצליחה. רעננו את הדף ונסו שוב.";
+      go.disabled = false; go.textContent = "מחיקה";
+    }
+  });
+  dlg.addEventListener("close", () => dlg.remove());
+  document.body.append(dlg);
+  dlg.showModal();
+  no.focus();
+}
+
 function startJudges(){
   if (unsub || !db) { if (!db) $("panel").replaceChildren(h("div",{class:"empty"},"לוח הכרישים זמין רק בתוך Claude.")); renderTiles(); renderTabs(); return; }
   $("panel").replaceChildren(h("div", {class: "empty"}, "טוען הגשות…"));
@@ -646,7 +694,7 @@ async function load(){
   try {
     const j = await fetch(ENDPOINT + "?k=" + encodeURIComponent(KEY) + "&t=" + Date.now()).then(r => r.json());
     if (!j.ok) { $("panel").replaceChildren(h("div",{class:"empty"},"הקישור ללוח הכרישים לא תקין. בקשו את הקישור המלא מדרור.")); return; }
-    subs = j.subs.map(d => { const r = povify(d.result); return (d.status === "done" && r) ? {...d, result: r, ...score(r)} : {...d, result: r}; });
+    subs = j.subs.filter(d => !deleted.has(d.id)).map(d => { const r = povify(d.result); return (d.status === "done" && r) ? {...d, result: r, ...score(r)} : {...d, result: r}; });
     renderTiles(); renderTabs(); renderPanel();
   } catch (e) {
     $("foot").textContent = "לא הצלחתי לטעון את ההגשות. מנסה שוב…";
